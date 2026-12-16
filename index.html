@@ -123,11 +123,22 @@
       box-shadow: var(--shadow);
     }
     .construction {
-      margin: 0 0 24px;
+      margin: 0 auto 22px;
+      max-width: 680px;
       color: #ffb7a8;
-      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-size: clamp(1rem, 2vw, 1.22rem);
       font-weight: 750;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
       text-align: center;
+    }
+    .construction a {
+      color: #ffd18a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .construction a:hover, .construction a:focus-visible {
+      color: #fff;
     }
     .intro {
       margin: 0 0 24px;
@@ -169,26 +180,4 @@
       <a href="https://seatacra.com/repeaters.html">Repeaters</a>
       <a href="https://seatacra.com/eventsandnets.html">Events and Nets</a>
       <a href="https://seatacra.com/photos.html">Photos</a>
-      <a href="https://seatacra.com/how-to-get-licensed.html">How To Get Licensed</a>
-      <a href="https://seatacra.com/gmrs-repeater-rules.html">GMRS Repeater Rules</a>
-      <a href="https://seatacra.com/consoreshum.html">Macht Nichts</a>
-    </nav>
-    <p class="sidebar-footer">Copyright <span id="year"></span> SeaTac Repeater Association</p>
-  </aside>
-
-  <main class="content">
-    <h1>SeaTac Repeater Association - WW7STR</h1>
-    <img class="hero-image" src="images/rainer.png" alt="Mount Rainier above the Puget Sound region">
-    <section class="panel" aria-label="SeaTac Repeater Association information">
-      <p class="construction">This website is currently under construction, so please bear with us. We Have moved Website Hosts! We are now www.seatacra.org!</p>
-      <div class="links">
-        <p class="intro">We install, operate, and maintain repeater systems covering: Seattle, Everett, Tacoma, and the Puget Sound.</p>
-        <p>We have a group at groups.io (SeaTac Repeater Association) <a class="inline-link" href="https://groups.io/g/seatacrepeater">Check it out!</a></p>
-        <p>And, for those of you on GMRS, We have a groups.io (SeaTac GMRS) <a class="inline-link" href="https://groups.io/g/seatacgmrs">Check it out!</a></p>
-        <p class="contact"><a class="inline-link" href="mailto:kj7skv@seatacra.com?cc=km7dkx@seatacra.com" title="Contact Webmaster, KJ7SKV & KM7DKX">Contact Webmaster</a></p>
-      </div>
-    </section>
-  </main>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
-</html>
+      <a href
