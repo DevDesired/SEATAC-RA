@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="images/seatacrptlogo.jpg?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111820">
+  <title>GMRS Repeater Rules | SeaTac Repeater Association</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10161c; --surface:#19232c; --surface-2:#202d37; --line:rgba(184,202,214,.13); --text:#edf3f7; --muted:#9eafbb; --accent:#f3a832; --accent-soft:rgba(243,168,50,.12); --shadow:0 18px 50px rgba(0,0,0,.28); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 55% -15%,rgba(243,168,50,.10),transparent 48%),var(--bg); color:var(--text); font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .sidebar { position:fixed; inset:0 auto 0 0; z-index:2; display:flex; flex-direction:column; width:270px; padding:30px 22px 20px; overflow-y:auto; background:#151e26; border-right:1px solid var(--line); }
+    .brand-logo { display:block; width:min(190px,100%); aspect-ratio:1; margin:0 auto 24px; border:1px solid var(--line); border-radius:50%; object-fit:cover; box-shadow:var(--shadow); }
+    .directory-label { margin:0 0 12px; color:var(--accent); font-size:.72rem; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
+    .site-nav { display:grid; gap:8px; }
+    .site-nav a { display:block; padding:11px 13px; border:1px solid transparent; border-radius:9px; color:#dce5eb; font-weight:650; text-decoration:none; transition:background .15s ease,border-color .15s ease,color .15s ease; }
+    .site-nav a:hover,.site-nav a:focus-visible,.site-nav a[aria-current="page"] { border-color:rgba(243,168,50,.34); background:var(--accent-soft); color:#ffd18a; outline:none; }
+    .sidebar-footer { margin:auto 0 0; padding-top:26px; color:var(--muted); font-size:.78rem; }
+    .content { width:min(1450px,calc(100% - 270px)); margin:0 0 0 270px; padding:clamp(28px,5vw,64px); }
+    .hero-images { display:grid; grid-template-columns:1fr; align-items:stretch; gap:18px; width:min(520px,100%); margin:0 auto 30px; }
+    figure { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; margin:0; padding:14px; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
+    .map-image { display:block; width:100%; height:340px; object-fit:contain; border-radius:9px; }
+    figcaption { margin-top:10px; color:var(--muted); font-size:.82rem; text-align:center; }
+    h1 { margin:0 0 10px; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; letter-spacing:-.04em; text-align:center; }
+    .intro { margin:0 auto 28px; color:var(--muted); text-align:center; }
+    .section { width:min(930px,100%); margin:0 auto 22px; }
+    .section h2 { margin:0 0 12px; color:var(--accent); font-size:1.3rem; }
+    .panel { padding:clamp(20px,3vw,30px); border:1px solid var(--line); border-radius:16px; background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 150px),var(--surface); box-shadow:var(--shadow); }
+    .panel p { margin:0 0 12px; color:#dce5eb; }
+    .panel p:last-child { margin-bottom:0; }
+    .panel ul,.panel ol { margin:0; padding-left:1.3rem; color:#dce5eb; }
+    .panel li { margin:0 0 10px; padding-left:3px; }
+    .panel li:last-child { margin-bottom:0; }
+    .notice { padding:16px 18px; border-left:3px solid var(--accent); border-radius:8px; background:var(--accent-soft); }
+    .notice strong { color:#ffd18a; }
+    .form-link { display:inline-block; margin-top:12px; padding:9px 13px; border:1px solid rgba(243,168,50,.42); border-radius:8px; background:var(--accent-soft); color:#ffd18a; font-weight:700; text-decoration:none; }
+    .form-link:hover,.form-link:focus-visible { background:rgba(243,168,50,.24); outline:none; }
+    .link-list { display:grid; gap:10px; }
+    .link-list a { color:#ffd18a; }
+    .contact { color:var(--muted) !important; }
+    @media (max-width:760px) {
+      .sidebar { position:relative; width:100%; padding:20px 16px; border-right:0; border-bottom:1px solid var(--line); }
+      .brand-logo { width:132px; margin-bottom:16px; }
+      .directory-label { text-align:center; }
+      .site-nav { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+      .site-nav a { text-align:center; }
+      .sidebar-footer { margin-top:18px; padding-top:0; text-align:center; }
+      .content { width:100%; margin:0; padding:28px 12px 40px; }
+      .hero-images { display:grid; grid-template-columns:1fr; align-items:stretch; gap:18px; width:min(520px,100%); margin:0 auto 30px; }
+      figure { padding:8px; }
+      .map-image { height:230px; }
+      figcaption { font-size:.72rem; }
+    }
+    @media (max-width:420px) { .hero-images { display:grid; grid-template-columns:1fr; align-items:stretch; gap:18px; width:min(520px,100%); margin:0 auto 30px; } .map-image { height:280px; } }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="https://seatacra.com/index.html" aria-label="SeaTac Repeater Association home"><img class="brand-logo" src="images/seatacrptlogo.jpg" alt="SeaTac Repeater Association logo"></a>
+    <h2 class="directory-label">Directory</h2>
+            <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://seatacra.com/index.html">Home</a>
+      <a href="https://seatacra.com/repeaters.html">Repeaters</a>
+      <a href="https://seatacra.com/eventsandnets.html">Events and Nets</a>
+      <a href="https://seatacra.com/photos.html">Photos</a>
+      <a href="https://seatacra.com/how-to-get-licensed.html">How To Get Licensed</a>
+      <a href="https://seatacra.com/gmrs-repeater-rules.html" aria-current="page">GMRS Repeater Rules</a>
+      <a href="https://seatacra.com/consoreshum.html">Macht Nichts</a>
+    </nav>
+    <p class="sidebar-footer">SeaTac Repeater Association</p>
+  </aside>
+
+  <main class="content">
+    <div class="hero-images" aria-label="Cougar Mountain GMRS repeater images">
+      <figure>
+        <img class="map-image" src="images/cougar-gmrs-coverage.png" alt="Map showing the Cougar Mountain GMRS repeater area">
+        <figcaption>Cougar Mountain GMRS coverage area</figcaption>
+      </figure>
+    </div>
+
+    <h1>Welcome to Cougar Mountain Repeater</h1>
+    <p class="intro">Repeater Rules and Etiquette</p>
+
+    <section class="section" aria-labelledby="operating-heading">
+      <h2 id="operating-heading">Repeater Rules and Etiquette</h2>
+      <div class="panel">
+        <ul>
+          <li>Licensed GMRS operators are welcome to use SeaTac repeaters for normal, day-to-day communications.</li>
+          <li>Please monitor briefly before transmitting to avoid doubling with another station.</li>
+          <li>All stations must yield immediately to any form of emergency traffic. If you can render assistance, please do so.</li>
+          <li><strong>“Break, break, break”</strong> indicates that an emergency message is about to follow.</li>
+          <li>Operators may be trying to relay. In accordance with FCC GMRS rules, clear text is encouraged. Phonetics and common codes are also appropriate.</li>
+          <li>FCC rules require stations to identify with their call sign at the end of a conversation or at least every 15 minutes.</li>
+          <li>If your call sign has a zero, please pronounce it as “zero” for clarity. For example, say “six zero” for 60.</li>
+          <li>Do not use Roger beeps, MDC1200, ANI ID, or APRS on GMRS. Roger beeps or tones are fine for simplex communications. APRS is not allowed on GMRS.</li>
+          <li>No tailgating. Allow the repeater to fully drop before responding so comments or emergency traffic can break in.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="restrictions-heading">
+      <h2 id="restrictions-heading">Restrictions for Use of This Repeater</h2>
+      <div class="panel">
+        <ul>
+          <li>No profanity.</li>
+          <li>Keep CB slang to an absolute minimum, preferably none.</li>
+          <li>No indiscriminate keying or kerchunking of the repeater.</li>
+          <li>No non-directed communications, except in an emergency.</li>
+          <li>Only communications allowed by FCC rules in 47 CFR Part 95 are permitted, except as noted above.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="interference-heading">
+      <h2 id="interference-heading">Repeater Jamming or Other Interference</h2>
+      <div class="panel">
+        <ol>
+          <li>Do not acknowledge transmissions from unlicensed stations or stations causing interference.</li>
+          <li>Do not discuss repeater interference on the air. If you are being interfered with, sign off and leave the repeater immediately. Continuing to use the repeater or arguing with the jammer can provoke them and make the situation worse.</li>
+          <li>Be prepared to report the time, your location, signal strength, antenna type, and, if directional, the direction in degrees from your station where the offending signal is coming from.</li>
+          <li>Let SeaTac Repeater Association operators handle interference problems. A control operator may be taking action of which you are unaware.</li>
+          <li>Repeater owners have the authority and responsibility to monitor and maintain complete control of their repeaters.</li>
+          <li>Do not add to a jamming situation with disparaging or snide comments about a repeater owner. Control operators are usually listening, and little happens on the air without their knowledge.</li>
+                </ol>
+        <div class="notice report-callout">
+          <p><strong>Report QRM or QRN:</strong> Use the QRM / QRN Tip Form so the team investigating these issues can better understand what you heard and where you heard it.</p>
+          <a class="form-link" href="https://forms.gle/4hzjTP8ou5N2eaMg9" target="_blank" rel="noopener noreferrer">File a QRM / QRN Tip Form</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="language-heading">
+      <h2 id="language-heading">Comments and Language</h2>
+      <div class="panel">
+        <ul>
+          <li>GMRS and open radio networks can be heard by others. There should be no expectation of privacy. Use another communication method for confidential or unsuitable material.</li>
+          <li>Off-color comments and sexual innuendo are never allowed and will not be tolerated on the GMRS repeater system.</li>
+          <li>You may identify your occupation, but you may not use the repeater to sell products or services. Radio equipment prices and general reviews are acceptable if discussed only occasionally.</li>
+          <li>Hate speech or derogatory remarks directed at any person or group, including political, ethnic, racial, religious, or sexual-orientation groups, are not allowed. Keep personal rants about your beliefs off the air.</li>
+          <li>Threats to harm, injure, or kill a person or animal are against repeater policy, except when discussing lawful hunting or fishing. Such statements may also violate local, state, or federal law.</li>
+          <li>Bathroom humor: if you would not tell the joke to your eight-year-old child or eighty-year-old grandmother, do not tell it on the repeater.</li>
+          <li>Activities that violate FCC rules or other federal, state, or local laws are prohibited. This includes jamming, stepping on other stations, broadcasting music, and transmitting an unidentified carrier.</li>
+          <li>Intentionally transmitting at the same time as another station, or stepping on another station, is prohibited by FCC regulation, even when intended as good-natured joking among friends.</li>
+          <li>Legal operating etiquette comes down to common sense and courtesy. These examples are not exhaustive. If a comment could embarrass or hurt a listener, it is probably not permitted. When in doubt, do not say it.</li>
+          <li>Repeater owners may suspend or permanently ban problem users from their repeaters and coordinated frequency pairs. Owners may also file appropriate FCC complaints or take civil action.</li>
+          <li>If a repeater owner or control operator tells you over the air to stop, stop and do not continue arguing about it.</li>
+          <li>If you receive a notice by email or US mail about a possible policy violation, treat it as a helpful reminder. Written notices are sent privately. The matter will not be discussed further unless violations continue, unless you were directed over the air to cease transmission.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="information-heading">
+      <h2 id="information-heading">Information and Questions</h2>
+      <div class="panel link-list">
+        <p>Live information about the SeaTac Repeater Association: <a href="https://groups.io/g/seatacrepeater">groups.io/g/seatacrepeater</a></p>
+        <p>Live SeaTac GMRS information and troubleshooting: <a href="https://groups.io/g/seatacgmrs">groups.io/g/seatacgmrs</a></p>
+        <p class="contact">Questions about this policy are welcome. Please contact KJ7SKV@seatacra.com.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

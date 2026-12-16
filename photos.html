@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="images/seatacrptlogo.jpg?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111820">
+  <title>Photos | SeaTac Repeater Association</title>
+  <style>
+    :root { color-scheme: dark; --bg:#10161c; --surface:#19232c; --surface-2:#202d37; --line:rgba(184,202,214,.13); --text:#edf3f7; --muted:#9eafbb; --accent:#f3a832; --accent-soft:rgba(243,168,50,.12); --shadow:0 18px 50px rgba(0,0,0,.28); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 55% -15%,rgba(243,168,50,.10),transparent 48%),var(--bg); color:var(--text); font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .sidebar { position:fixed; inset:0 auto 0 0; z-index:2; display:flex; flex-direction:column; width:270px; padding:30px 22px 20px; overflow-y:auto; background:#151e26; border-right:1px solid var(--line); }
+    .brand-logo { display:block; width:min(190px,100%); aspect-ratio:1; margin:0 auto 24px; border:1px solid var(--line); border-radius:50%; object-fit:cover; box-shadow:var(--shadow); }
+    .directory-label { margin:0 0 12px; color:var(--accent); font-size:.72rem; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
+    .site-nav { display:grid; gap:8px; }
+    .site-nav a { display:block; padding:11px 13px; border:1px solid transparent; border-radius:9px; color:#dce5eb; font-weight:650; text-decoration:none; transition:background .15s ease,border-color .15s ease,color .15s ease; }
+    .site-nav a:hover,.site-nav a:focus-visible,.site-nav a[aria-current="page"] { border-color:rgba(243,168,50,.34); background:var(--accent-soft); color:#ffd18a; outline:none; }
+    .sidebar-footer { margin:auto 0 0; padding-top:26px; color:var(--muted); font-size:.78rem; }
+    .content { width:min(1500px,calc(100% - 270px)); margin:0 0 0 270px; padding:clamp(28px,5vw,64px); }
+    .eyebrow { color:var(--accent); font-size:.72rem; font-weight:750; letter-spacing:.16em; text-align:center; text-transform:uppercase; }
+    h1 { margin:6px 0 10px; font-size:clamp(2rem,4vw,2.8rem); line-height:1.15; letter-spacing:-.04em; text-align:center; }
+    .intro { margin:0 auto 32px; color:var(--muted); text-align:center; }
+    .gallery-section { margin:0 auto 34px; }
+    .section-heading { display:flex; justify-content:space-between; align-items:end; gap:18px; margin:0 0 14px; }
+    h2 { margin:0; font-size:1.4rem; }
+    .section-note { margin:0; color:var(--muted); font-size:.84rem; }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+    .photo-card { overflow:hidden; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); }
+    .photo-button { display:block; width:100%; padding:0; border:0; background:#111a21; cursor:zoom-in; }
+    .photo-button:focus-visible { outline:3px solid var(--accent); outline-offset:-3px; }
+    .photo-button img { display:block; width:100%; height:230px; object-fit:contain; transition:transform .2s ease; }
+    .photo-button:hover img { transform:scale(1.025); }
+    .photo-caption { min-height:54px; padding:11px 13px; color:#dce5eb; font-size:.9rem; }
+    .lightbox { width:min(1100px,calc(100% - 24px)); max-width:none; max-height:92vh; padding:0; overflow:hidden; border:1px solid var(--line); border-radius:16px; color:var(--text); background:var(--surface); box-shadow:var(--shadow); }
+    .lightbox::backdrop { background:rgba(0,0,0,.82); backdrop-filter:blur(4px); }
+    .lightbox-top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 16px; border-bottom:1px solid var(--line); }
+    .lightbox-title { margin:0; color:var(--muted); font-size:.9rem; }
+    .lightbox-close { border:1px solid var(--line); border-radius:8px; padding:7px 10px; background:var(--surface-2); color:var(--text); font:inherit; cursor:pointer; }
+    .lightbox-close:hover,.lightbox-close:focus-visible { border-color:var(--accent); outline:none; }
+    .lightbox-viewer { display:flex; align-items:center; justify-content:center; gap:10px; padding:10px; }
+    .lightbox-arrow { flex:0 0 auto; width:42px; height:42px; border:1px solid var(--line); border-radius:50%; background:var(--surface-2); color:var(--text); font-size:1.1rem; cursor:pointer; }
+    .lightbox-arrow:hover,.lightbox-arrow:focus-visible { border-color:var(--accent); color:#ffd18a; outline:none; }
+    .lightbox-image { display:block; max-width:calc(100% - 104px); max-height:calc(92vh - 142px); margin:0 auto; object-fit:contain; }
+    .lightbox-description { margin:0; padding:0 18px 16px; color:#dce5eb; text-align:center; }
+    @media (max-width:520px) { .lightbox-viewer { gap:5px; padding:6px; } .lightbox-arrow { width:34px; height:34px; } .lightbox-image { max-width:calc(100% - 78px); max-height:calc(92vh - 150px); } }
+    @media (max-width:760px) {
+      .sidebar { position:relative; width:100%; padding:20px 16px; border-right:0; border-bottom:1px solid var(--line); }
+      .brand-logo { width:132px; margin-bottom:16px; }
+      .directory-label { text-align:center; }
+      .site-nav { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+      .site-nav a { text-align:center; }
+      .sidebar-footer { margin-top:18px; padding-top:0; text-align:center; }
+      .content { width:100%; margin:0; padding:28px 12px 40px; }
+      .section-heading { align-items:start; flex-direction:column; }
+      .gallery { grid-template-columns:repeat(auto-fit,minmax(165px,1fr)); gap:10px; }
+      .photo-button img { height:190px; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="https://seatacra.com/index.html" aria-label="SeaTac Repeater Association home"><img class="brand-logo" src="images/seatacrptlogo.jpg" alt="SeaTac Repeater Association logo"></a>
+    <h2 class="directory-label">Directory</h2>
+            <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://seatacra.com/index.html">Home</a>
+      <a href="https://seatacra.com/repeaters.html">Repeaters</a>
+      <a href="https://seatacra.com/eventsandnets.html">Events and Nets</a>
+      <a href="https://seatacra.com/photos.html" aria-current="page">Photos</a>
+      <a href="https://seatacra.com/how-to-get-licensed.html">How To Get Licensed</a>
+      <a href="https://seatacra.com/gmrs-repeater-rules.html">GMRS Repeater Rules</a>
+      <a href="https://seatacra.com/consoreshum.html">Macht Nichts</a>
+    </nav>
+    <p class="sidebar-footer">SeaTac Repeater Association</p>
+  </aside>
+
+  <main class="content">
+    <div class="eyebrow">SeaTac Repeater Association</div>
+    <h1>Photos</h1>
+    <p class="intro">Repeater sites, equipment, and SeaTac Repeater Association events.</p>
+
+    <section class="gallery-section" aria-labelledby="cougar-gmrs-heading">
+      <div class="section-heading"><h2 id="cougar-gmrs-heading">Cougar Mountain GMRS Repeater</h2><p class="section-note">The repeater, its site, and the 2025 move from Tiger Mountain.</p></div>
+      <div class="gallery">
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge Cougar Mountain GMRS repeater photo"><img src="images/cougar-gmrs-repeater-wqog473.png" alt="Cougar Mountain GMRS repeater WQOG473 installed in an equipment rack"></button><figcaption class="photo-caption">Cougar Mountain GMRS Repeater (WQOG473)</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge Cougar Mountain tower photo"><img src="images/cougar-tower-other-repeaters.png" alt="Tower housing the GMRS repeater antenna and other repeater antennas"></button><figcaption class="photo-caption">Tower housing the GMRS repeater antenna and other repeaters</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge Cougar Mountain tower at night"><img src="images/cougar-tower-night.png" alt="Cougar Mountain repeater tower at night beneath the stars"></button><figcaption class="photo-caption">Cougar Mountain Tower at Night</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge repeater building interior"><img src="images/cougar-repeater-building-interior.png" alt="Inside the Cougar Mountain building housing GMRS and HAM repeaters"></button><figcaption class="photo-caption">Inside the Cougar Mountain building housing the GMRS repeater and other HAM repeaters</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge July 2025 repeater work party photo"><img src="images/gmrs-repeater-install-work-party-2025.png" alt="July 6, 2025 work party installing the GMRS repeater at Cougar Mountain"></button><figcaption class="photo-caption">July 6, 2025 work party to install the GMRS repeater at Cougar Mountain after its move from Tiger Mountain</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge Rich hoisting the GMRS antenna"><img src="images/rich-kf7bji-hoisting-gmrs-antenna.png" alt="Rich, KF7BJI and WQOG473, manning the rope as the antenna was hoisted onto the tower"></button><figcaption class="photo-caption">Rich, KF7BJI / WQOG473, manning the rope as the antenna was hoisted onto the tower</figcaption></figure>
+      </div>
+    </section>
+    <section class="gallery-section" aria-labelledby="site-gallery-heading">
+      <div class="section-heading"><h2 id="site-gallery-heading">Repeater Sites and Equipment</h2><p class="section-note">Photos from repeater locations and equipment rooms.</p></div>
+      <div class="gallery">
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge Mt. Rainier view"><img src="images/pic01.jpg" alt="Mt. Rainier viewed from a repeater site"></button><figcaption class="photo-caption">Mt. Rainier view from the Tiger Mountain site</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge repeater site photo"><img src="images/pic02.jpg" alt="Repeater site and equipment in fog"></button><figcaption class="photo-caption">Repeater site in fog</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge snow-covered repeater site photo"><img src="images/pic03.jpg" alt="Snow-covered repeater site"></button><figcaption class="photo-caption">Snow at the repeater site</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge tower photo"><img src="images/pic04.jpg" alt="Repeater tower in winter weather"></button><figcaption class="photo-caption">Tower during winter weather</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge radio equipment photo"><img src="images/pic05.jpg" alt="Radio equipment installed in a cabinet"></button><figcaption class="photo-caption">Radio equipment cabinet</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge Gary W7WWI beside the original remote autopatch"><img src="images/pic06.jpg" alt="Gary W7WWI points into the cabinet containing the original remote autopatch"></button><figcaption class="photo-caption">Gary, W7WWI, a founding member of the SeaTac Repeater Association, points into the cabinet housing the original 1981 remote autopatch. It allowed a phone call to be made from a mobile radio through the repeater.</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge equipment detail photo"><img src="images/pic07.jpg" alt="Close view of equipment inside a cabinet"></button><figcaption class="photo-caption">Equipment detail</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge antenna tower photo"><img src="images/pic08.jpg" alt="Antenna tower against the sky"></button><figcaption class="photo-caption">Antenna tower</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge tower and dish photo"><img src="images/pic09.jpg" alt="Repeater tower and dish antenna"></button><figcaption class="photo-caption">Tower and dish antenna</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge antenna site photo"><img src="images/pic10.jpg" alt="Antennas and equipment shelter at a site"></button><figcaption class="photo-caption">Antennas and equipment shelter</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge East Tiger Mountain radio tower photo"><img src="images/pic11.jpg" alt="Radio tower above the treeline at the East Tiger Mountain site"></button><figcaption class="photo-caption">Radio Tower Located at the East Tiger Mountain Site</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge repeater room photo"><img src="images/pic12.jpg" alt="Interior of a repeater equipment room"></button><figcaption class="photo-caption">Repeater equipment room</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge equipment room photo"><img src="images/pic13.jpg" alt="Radio equipment racks inside a repeater room"></button><figcaption class="photo-caption">Radio equipment racks</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="hamfest-2025-heading">
+      <div class="section-heading"><h2 id="hamfest-2025-heading">Hamfest 2025, Puyallup</h2><p class="section-note">Photos from the 2025 hamfest.</p></div>
+      <div class="gallery">
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2025 breakfast meetup photo"><img src="images/HF202501.jpg" alt="Jamie KJ7SKV, Grace KM7IHB, Seth KM7DKX, and Devin N7IQZ at the 2025 breakfast meetup"></button><figcaption class="photo-caption">Members at the 2025 Breakfast Meet up. Pictured: Jamie (KJ7SKV), Grace (KM7IHB), Seth (KM7DKX), and Devin (N7IQZ).</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge members gathering before the Swap Meet"><img src="images/HF202502.jpg" alt="SeaTac members gathering before the Swap Meet at Black Bear Diner in Puyallup"></button><figcaption class="photo-caption">Gather Over a Meal. Members gathering before the Swap Meet at Black Bear Diner in Puyallup.</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2025 operator visit photo"><img src="images/HF202503.jpg" alt="Devin N7IQZ, Jim WRPE861, Jamie KJ7SKV, and Grace KM7IHB visiting with each other"></button><figcaption class="photo-caption">Operators Visiting With Each Other. Pictured: Devin (N7IQZ), Jim (WRPE861), Jamie (KJ7SKV), Grace (KM7IHB).</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2025 Hamfest photo 4"><img src="images/HF202504.jpg" alt="Members sharing breakfast before the Swap Meet"></button><figcaption class="photo-caption">Breakfast before the Swap Meet</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2025 Hamfest photo 5"><img src="images/HF202505.jpg" alt="Vintage military radio equipment and helmet display"></button><figcaption class="photo-caption">Vintage radio and military equipment</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2025 Hamfest photo 6"><img src="images/HF202506.jpg" alt="Uncle RyRy N7WAA taking selfies"></button><figcaption class="photo-caption">Uncle RyRy N7WAA Taking Selfies</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2025 Hamfest photo 7"><img src="images/HF202507.jpg" alt="Two attendees at the hamfest"></button><figcaption class="photo-caption">Hamfest attendees</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="gallery-section" aria-labelledby="hamfest-2022-heading">
+      <div class="section-heading"><h2 id="hamfest-2022-heading">Hamfest 2022, Puyallup</h2><p class="section-note">Photos from the 2022 hamfest.</p></div>
+      <div class="gallery">
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2022 Hamfest photo 1"><img src="images/2022HF01.jpg" alt="Ham radio operators gathered at a restaurant"></button><figcaption class="photo-caption">Hamfest gathering</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2022 Hamfest photo 2"><img src="images/2022HF02.jpg" alt="Members sharing a meal at the hamfest"></button><figcaption class="photo-caption">Members at the table</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2022 Hamfest photo 3"><img src="images/2022HF03.jpg" alt="Hamfest attendees at a restaurant table"></button><figcaption class="photo-caption">Hamfest attendees</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2022 Hamfest photo 4"><img src="images/2022HF04.jpg" alt="Members at a restaurant during the hamfest"></button><figcaption class="photo-caption">Members catching up</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2022 Hamfest photo 5"><img src="images/2022HF05.jpg" alt="Hamfest group sharing a meal"></button><figcaption class="photo-caption">Group meal</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2022 Hamfest photo 6"><img src="images/2022HF06.jpg" alt="Members talking during the hamfest gathering"></button><figcaption class="photo-caption">Hamfest conversation</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2022 Hamfest photo 7"><img src="images/2022HF07.jpg" alt="Mike and Key Amateur Radio Club booth at the electronics show"></button><figcaption class="photo-caption">Mike and Key Amateur Radio Club booth</figcaption></figure>
+        <figure class="photo-card"><button class="photo-button" data-photo type="button" aria-label="Enlarge 2022 Hamfest photo 8"><img src="images/2022HF08.jpg" alt="Visitors and vendor tables at the electronics show"></button><figcaption class="photo-caption">Electronics show floor</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Expanded photo gallery">
+    <div class="lightbox-top"><p class="lightbox-title" id="lightboxTitle">Photo</p><button class="lightbox-close" type="button" id="closeLightbox">Close</button></div>
+    <div class="lightbox-viewer">
+      <button class="lightbox-arrow" type="button" id="previousPhoto" aria-label="Previous photo">&#10094;</button>
+      <img class="lightbox-image" id="lightboxImage" src="" alt="">
+      <button class="lightbox-arrow" type="button" id="nextPhoto" aria-label="Next photo">&#10095;</button>
+    </div>
+    <p class="lightbox-description" id="lightboxDescription"></p>
+  </dialog>
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDescription = document.getElementById('lightboxDescription');
+    const photoButtons = [...document.querySelectorAll('[data-photo]')];
+    let currentPhotoIndex = 0;
+
+    function showPhoto(index) {
+      currentPhotoIndex = (index + photoButtons.length) % photoButtons.length;
+      const button = photoButtons[currentPhotoIndex];
+      const image = button.querySelector('img');
+      const caption = button.parentElement.querySelector('.photo-caption').textContent.trim();
+      lightboxImage.src = image.src;
+      lightboxImage.alt = image.alt;
+      lightboxTitle.textContent = 'Photo ' + (currentPhotoIndex + 1) + ' of ' + photoButtons.length;
+      lightboxDescription.textContent = caption;
+    }
+
+    photoButtons.forEach((button, index) => {
+      button.addEventListener('click', () => {
+        showPhoto(index);
+        lightbox.showModal();
+      });
+    });
+    document.getElementById('previousPhoto').addEventListener('click', () => showPhoto(currentPhotoIndex - 1));
+    document.getElementById('nextPhoto').addEventListener('click', () => showPhoto(currentPhotoIndex + 1));
+    document.getElementById('closeLightbox').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') showPhoto(currentPhotoIndex - 1);
+      if (event.key === 'ArrowRight') showPhoto(currentPhotoIndex + 1);
+    });
+    lightbox.addEventListener('close', () => { lightboxImage.src = ''; lightboxImage.alt = ''; });
+  </script>
+</body>
+</html>

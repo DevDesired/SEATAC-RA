@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="images/seatacrptlogo.jpg?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111820">
+  <title>Repeater Directory</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10161c;
+      --surface: #19232c;
+      --surface-2: #202d37;
+      --line: rgba(184, 202, 214, .13);
+      --text: #edf3f7;
+      --muted: #9eafbb;
+      --accent: #f3a832;
+      --accent-soft: rgba(243, 168, 50, .12);
+      --green: #67d6a0;
+      --shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 0;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(243,168,50,.10), transparent 48%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .wrap { width: min(1450px, calc(100% - 270px)); margin: 0 0 0 270px; padding: clamp(22px, 5vw, 64px) 18px; }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 750; }
+    h1 { margin: 5px 0 0; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.1; letter-spacing: -.045em; }
+    .subtitle { margin: 9px 0 0; color: var(--muted); }
+    .count {
+      flex: 0 0 auto; padding: 8px 13px; border: 1px solid var(--line);
+      border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .85rem;
+    }
+    .count strong { color: var(--text); }
+    .panel {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 150px), var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+    .hint { color: var(--muted); font-size: .84rem; }
+    .search {
+      width: min(300px, 100%); padding: 10px 13px; border-radius: 9px;
+      border: 1px solid var(--line); background: #111a21; color: var(--text); outline: none;
+      font: inherit;
+    }
+    .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 900px; }
+    thead { background: var(--surface-2); }
+    th {
+      padding: 14px 15px; text-align: left; color: #c7d2da; font-size: .73rem;
+      text-transform: uppercase; letter-spacing: .075em; font-weight: 750; white-space: nowrap;
+    }
+    td { padding: 14px 15px; border-top: 1px solid var(--line); color: #dce5eb; white-space: nowrap; }
+    tbody tr { transition: background .15s ease; }
+    tbody tr:hover { background: rgba(243,168,50,.055); }
+    .freq { color: var(--accent); font-weight: 750; font-variant-numeric: tabular-nums; }
+    .pl, .split { color: #c5d0d8; font-variant-numeric: tabular-nums; }
+    .mode {
+      display: inline-flex; align-items: center; border-radius: 6px; padding: 3px 8px;
+      background: rgba(115,164,199,.12); color: #a9cce3; font-size: .76rem; font-weight: 700;
+    }
+    .callsign { color: var(--text); font-weight: 700; letter-spacing: .02em; }
+    .location { color: #cbd6dd; }
+    .remarks { color: var(--muted); }
+    .remarks:empty::after { content: "-"; color: #60717d; }
+    .tag {
+      display: inline-block; padding: 3px 8px; border-radius: 6px;
+      background: var(--accent-soft); color: #f5bd62; font-size: .76rem; font-weight: 650;
+    }
+    .clickable-row { cursor: pointer; }
+    .clickable-row:hover { background: rgba(243,168,50,.10); }
+    .clickable-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .clickable-row .tag { transition: background .15s ease, color .15s ease; }
+    .clickable-row:hover .tag { background: rgba(243,168,50,.22); color: #ffd18a; }
+    .offline-row { background: rgba(255,82,82,.10); }
+    .offline-row td:first-child { border-left: 3px solid #ff6b6b; }
+    .offline-badge { display: inline-block; padding: 3px 8px; border: 1px solid rgba(255,107,107,.5); border-radius: 6px; background: rgba(255,82,82,.16); color: #ff9b9b; font-size: .76rem; font-weight: 800; letter-spacing: .04em; }
+    .history-dialog {
+      width: min(560px, calc(100% - 28px)); padding: 0; border: 1px solid var(--line);
+      border-radius: 16px; color: var(--text); background: var(--surface); box-shadow: var(--shadow);
+    }
+    .history-dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(4px); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding: 22px 24px 16px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 4px 0 0; font-size: 1.35rem; }
+    .dialog-body { padding: 20px 24px 24px; }
+    .dialog-body #ww7atsDetails { white-space: pre-line; }
+    .dialog-body p { color: #cbd6dd; margin: 0 0 14px; }
+    .dialog-body p:last-child { margin-bottom: 0; }
+    .dialog-close {
+      border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2);
+      color: var(--text); padding: 7px 11px; font: inherit; cursor: pointer;
+    }
+    .dialog-close:hover { border-color: var(--accent); }
+    .history-note { color: var(--muted) !important; font-size: .82rem; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column;
+      width: 270px; padding: 30px 22px 20px; overflow-y: auto; background: #151e26;
+      border-right: 1px solid var(--line);
+    }
+    .brand-logo {
+      display: block; width: min(190px, 100%); aspect-ratio: 1; margin: 0 auto 24px;
+      border: 1px solid var(--line); border-radius: 50%; object-fit: cover; box-shadow: var(--shadow);
+    }
+    .directory-label {
+      margin: 0 0 12px; color: var(--accent); font-size: .72rem; font-weight: 750;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .site-nav { display: grid; gap: 8px; }
+    .site-nav a {
+      display: block; padding: 11px 13px; border: 1px solid transparent; border-radius: 9px;
+      color: #dce5eb; font-weight: 650; text-decoration: none;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] {
+      border-color: rgba(243,168,50,.34); background: var(--accent-soft); color: #ffd18a; outline: none;
+    }
+    .sidebar-footer { margin: auto 0 0; padding-top: 26px; color: var(--muted); font-size: .78rem; }
+    .empty { display: none; padding: 28px; text-align: center; color: var(--muted); }
+    footer { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; color: var(--muted); font-size: .78rem; border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      .sidebar { position: relative; width: 100%; padding: 20px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand-logo { width: 132px; margin-bottom: 16px; }
+      .directory-label { text-align: center; }
+      .site-nav { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+      .site-nav a { text-align: center; }
+      .sidebar-footer { margin-top: 18px; padding-top: 0; text-align: center; }
+      .wrap { width: 100%; margin: 0; padding: 28px 12px; }
+      header { align-items: start; flex-direction: column; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .search { width: 100%; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <div class="eyebrow">Radio network directory</div>
+        <h1>Repeaters</h1>
+        <p class="subtitle">Frequencies, access tones and operating information.</p>
+      </div>
+      <div class="count"><strong id="rowCount">10</strong> repeaters listed</div>
+    </header>
+
+    <aside class="sidebar">
+    <a href="https://seatacra.com/index.html" aria-label="SeaTac Repeater Association home">
+      <img class="brand-logo" src="images/seatacrptlogo.jpg" alt="SeaTac Repeater Association logo">
+    </a>
+    <h2 class="directory-label">Directory</h2>
+            <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://seatacra.com/index.html">Home</a>
+      <a href="https://seatacra.com/repeaters.html" aria-current="page">Repeaters</a>
+      <a href="https://seatacra.com/eventsandnets.html">Events and Nets</a>
+      <a href="https://seatacra.com/photos.html">Photos</a>
+      <a href="https://seatacra.com/how-to-get-licensed.html">How To Get Licensed</a>
+      <a href="https://seatacra.com/gmrs-repeater-rules.html">GMRS Repeater Rules</a>
+      <a href="https://seatacra.com/consoreshum.html">Macht Nichts</a>
+    </nav>
+    <p class="sidebar-footer">SeaTac Repeater Association</p>
+  </aside>
+    <section class="panel" aria-label="Repeater directory">
+      <div class="toolbar">
+        <span class="hint">Cougar Mountain and regional systems</span>
+        <input class="search" id="search" type="search" placeholder="Search frequency, callsign, location&#8230;" aria-label="Search repeaters">
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Downlink</th><th>PL / NAC</th><th>Uplink</th><th>Offset / Split</th>
+              <th>Mode</th><th>Callsign</th><th>Location</th><th>EchoLink</th><th>Remarks</th>
+            </tr>
+          </thead>
+          <tbody id="repeaters">
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View 147.080 MHz WW7ATS repeater details" data-ww7ats="147080"><td class="freq">147.080</td><td class="pl">103.5</td><td class="freq">147.680</td><td class="split">+0.6</td><td><span class="mode">FM</span></td><td class="callsign">WW7ATS</td><td class="location">Cougar Mt</td><td>WW7ATS-R</td><td class="remarks"><span class="tag">View details &#8599;</span></td></tr>
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View 146.875 MHz WW7STR repeater details" data-repeater-info="146875"><td class="freq">146.875</td><td class="pl">103.5</td><td class="freq">146.275</td><td class="split">-0.600</td><td><span class="mode">NBFM</span></td><td class="callsign">WW7STR</td><td class="location">Cougar Mt</td><td></td><td class="remarks"><span class="tag">View details &#8599;</span></td></tr>
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View 224.440 MHz WW7STR repeater details" data-repeater-info="224440"><td class="freq">224.440</td><td class="pl">103.5</td><td class="freq">222.8400</td><td class="split">-1.600</td><td><span class="mode">FM</span></td><td class="callsign">WW7STR</td><td class="location">Cougar Mt</td><td></td><td class="remarks"><span class="tag">View details &#8599;</span></td></tr>
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View 441.550 MHz WW7ATS repeater details" data-ww7ats="441550"><td class="freq">441.550</td><td class="pl">103.5</td><td class="freq">446.550</td><td class="split">+5.0</td><td><span class="mode">FM</span></td><td class="callsign">WW7ATS</td><td class="location">Cougar Mt</td><td>WW7ATS-L</td><td class="remarks"><span class="tag">View details &#8599;</span></td></tr>
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View 442.150 MHz WW7STR repeater details" data-repeater-info="442150"><td class="freq">442.150</td><td class="pl">103.5</td><td class="freq">447.150</td><td class="split">+5.0</td><td><span class="mode">FM</span></td><td class="callsign">WW7STR</td><td class="location">Cougar Mt</td><td></td><td class="remarks"><span class="tag">View details &#8599;</span></td></tr>
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View 444.850 MHz WW7STR repeater details" data-repeater-info="444850"><td class="freq">444.850</td><td class="pl">103.5</td><td class="freq">449.850</td><td class="split">+5.0</td><td><span class="mode">FM</span></td><td class="callsign">WW7STR</td><td class="location">Cougar Mt</td><td></td><td class="remarks"><span class="tag">View details &#8599;</span></td></tr>
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View 927.2125 MHz mixed mode details" data-927>
+              <td class="freq">927.2125</td><td class="pl">114.8</td><td class="freq">902.2125</td><td class="split">-25 MHz</td>
+              <td><span class="mode">NFM / P-25</span></td><td class="callsign">WW7STR</td><td class="location">Cougar Mt</td><td></td>
+              <td class="remarks"><span class="tag">P-25 NAC 114 &middot; View details</span></td>
+            </tr>
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View MeshCore repeater information" data-meshcore>
+              <td class="freq">910.525</td><td class="pl">---</td><td class="freq">910.525</td><td class="split">---</td>
+              <td><span class="mode">MeshCore</span></td><td class="callsign">KK7UNF</td><td class="location">Cougar Mt</td>
+              <td></td><td class="remarks"><span class="tag">MeshCore &middot; View information &#8599;</span></td>
+            </tr>
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View 440.925 MHz WW7STR repeater details" data-repeater-info="440925"><td class="freq">440.925</td><td class="pl">CC1</td><td class="freq">445.925</td><td class="split">+5.0</td><td><span class="mode">DMR</span></td><td class="callsign">WW7STR</td><td class="location">Tenino</td><td></td><td class="remarks"><span class="tag">View details &#8599;</span></td></tr>
+            <tr class="clickable-row" tabindex="0" role="button" aria-label="View GMRS repeater history" data-gmrs>
+              <td class="freq">462.625</td><td class="pl">141.3</td><td class="freq">467.625</td><td class="split">+5.0</td>
+              <td><span class="mode">FM</span></td><td class="callsign">WQOG473</td><td class="location">Cougar Mt</td>
+              <td></td><td class="remarks"><span class="tag">GMRS &middot; View history &#8599;</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty">No repeaters match your search.</div>
+      <footer>
+        <span>Frequency values shown in MHz</span>
+        <span>Use the search field to filter the directory</span>
+      </footer>
+    </section>
+  </main>
+  <dialog class="history-dialog" id="gmrsHistory" aria-labelledby="gmrsTitle">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">Repeater history</div>
+        <h2 id="gmrsTitle">GMRS - WQOG473</h2>
+      </div>
+      <button class="dialog-close" type="button" id="closeHistory" aria-label="Close history">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>462.625 MHz</strong> downlink &middot; <strong>467.625 MHz</strong> uplink</p>
+      <p><strong>Access tone:</strong> 141.3 Hz PL &middot; <strong>Location:</strong> Cougar Mountain</p>
+      <p>The repeater initially went online in 2019 on Tiger Mountain, where it served the Greater Puget Sound area for about six years. In 2025, it was moved from Tiger Mountain to Cougar Mountain due to site constraints, where it continues to serve a large coverage area.</p>
+      <p>Seattle Emergency Hubs uses this frequency for check-ins on the third Monday of every month. To allow their communications to proceed without interruption, our repeater is currently configured to shut down every Monday while we work toward a better schedule using the existing hardware.</p>
+<p><a href="https://www.repeaterbook.com/gmrs/details.php?state_id=53&amp;ID=2517" target="_blank" rel="noopener noreferrer">View this GMRS repeater on RepeaterBook</a></p>
+    </div>
+  </dialog>
+
+  <dialog class="history-dialog" id="meshcoreInfo" aria-labelledby="meshcoreTitle">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">Repeater information</div>
+        <h2 id="meshcoreTitle">MeshCore - KK7UNF</h2>
+      </div>
+      <button class="dialog-close" type="button" id="closeMeshcore" aria-label="Close information">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>Downlink:</strong> 910.525 MHz &middot; <strong>Uplink:</strong> 910.525 MHz</p>
+      <p>This is a MeshCore repeater, which uses a different protocol and does not use an access tone.</p>
+      <p>MeshCore is an off-grid, LoRa-based communication protocol that allows long-range text communication using data packets.</p>
+      <p>For more information, visit <a href="https://pugetmesh.org/" target="_blank" rel="noopener noreferrer">Puget Mesh</a>.</p>
+    </div>
+  </dialog>
+  <dialog class="history-dialog" id="digitalInfo" aria-labelledby="digitalTitle">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">Repeater information</div>
+        <h2 id="digitalTitle">927.2125 MHz Mixed Mode</h2>
+      </div>
+      <button class="dialog-close" type="button" id="closeDigital" aria-label="Close information">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p><strong>Downlink:</strong> 927.2125 MHz &middot; <strong>Uplink:</strong> 902.2125 MHz &middot; <strong>Split:</strong> -25 MHz</p>
+      <p>This repeater supports both narrowband FM and P-25.</p>
+      <p><strong>Narrowband FM:</strong> PL tone 114.8 Hz</p>
+      <p><strong>P-25:</strong> NAC 114</p>
+    </div>
+  </dialog>
+  <dialog class="history-dialog" id="ww7atsInfo" aria-labelledby="ww7atsTitle">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">Repeater details</div>
+        <h2 id="ww7atsTitle">WW7ATS</h2>
+      </div>
+      <button class="dialog-close" type="button" id="closeWw7ats" aria-label="Close repeater details">&times;</button>
+    </div>
+    <div class="dialog-body">
+      <p id="repeaterStatus" hidden><span class="offline-badge">OFFLINE</span></p>
+      <p id="ww7atsDetails"></p>
+      <p><a id="ww7atsLink" href="#" target="_blank" rel="noopener noreferrer">View this repeater on RepeaterBook</a></p>
+    </div>
+  </dialog>
+  <script>
+    const search = document.getElementById('search');
+    const rows = [...document.querySelectorAll('#repeaters tr')];
+    const count = document.getElementById('rowCount');
+    const empty = document.getElementById('empty');
+    function filterRows() {
+      const term = search.value.trim().toLowerCase();
+      let visible = 0;
+      rows.forEach(row => {
+        const match = row.textContent.toLowerCase().includes(term);
+        row.hidden = !match;
+        if (match) visible++;
+      });
+      count.textContent = visible;
+      empty.style.display = visible ? 'none' : 'block';
+    }
+    const gmrsRow = document.querySelector('[data-gmrs]');
+    const historyDialog = document.getElementById('gmrsHistory');
+    const closeHistory = document.getElementById('closeHistory');
+    function openHistory() {
+      if (!gmrsRow.hidden) historyDialog.showModal();
+    }
+    gmrsRow.addEventListener('click', openHistory);
+    gmrsRow.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openHistory();
+      }
+    });
+    closeHistory.addEventListener('click', () => historyDialog.close());
+    historyDialog.addEventListener('click', event => {
+      if (event.target === historyDialog) historyDialog.close();
+    });
+
+    const meshcoreRow = document.querySelector('[data-meshcore]');
+    const meshcoreDialog = document.getElementById('meshcoreInfo');
+    const closeMeshcore = document.getElementById('closeMeshcore');
+    function openMeshcore() {
+      if (!meshcoreRow.hidden) meshcoreDialog.showModal();
+    }
+    meshcoreRow.addEventListener('click', openMeshcore);
+    meshcoreRow.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openMeshcore();
+      }
+    });
+    closeMeshcore.addEventListener('click', () => meshcoreDialog.close());
+    meshcoreDialog.addEventListener('click', event => {
+      if (event.target === meshcoreDialog) meshcoreDialog.close();
+    });
+    const digitalRow = document.querySelector('[data-927]');
+    const digitalDialog = document.getElementById('digitalInfo');
+    const closeDigital = document.getElementById('closeDigital');
+    function openDigitalInfo() {
+      if (!digitalRow.hidden) digitalDialog.showModal();
+    }
+    digitalRow.addEventListener('click', openDigitalInfo);
+    digitalRow.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openDigitalInfo();
+      }
+    });
+    closeDigital.addEventListener('click', () => digitalDialog.close());
+    digitalDialog.addEventListener('click', event => {
+      if (event.target === digitalDialog) digitalDialog.close();
+    });
+    const ww7atsDialog = document.getElementById('ww7atsInfo');
+    const ww7atsDetails = document.getElementById('ww7atsDetails');
+    const ww7atsLink = document.getElementById('ww7atsLink');
+    const repeaterStatus = document.getElementById('repeaterStatus');
+    const ww7atsEntries = {
+      '147080': {
+        title: '147.080 MHz - WW7ATS',
+        details: 'Downlink: 147.080 MHz\nUplink: 147.680 MHz\nAccess tone: 103.5 Hz PL\nSplit: +0.6 MHz\nMode: FM\nCallsign: WW7ATS\nLocation: Cougar Mt\nEchoLink: WW7ATS-R',
+        url: 'https://www.repeaterbook.com/repeaters/details.php?state_id=53&ID=417'
+      },
+      '441550': {
+        title: '441.550 MHz - WW7ATS',
+        details: 'Downlink: 441.550 MHz\nUplink: 446.550 MHz\nAccess tone: 103.5 Hz PL\nSplit: +5.0 MHz\nMode: FM\nCallsign: WW7ATS\nLocation: Cougar Mt\nEchoLink: WW7ATS-L',
+        url: 'https://www.repeaterbook.com/repeaters/details.php?state_id=53&ID=601'
+      }
+    };
+    const repeaterInfoEntries = {
+      '146875': {
+        title: '146.875 MHz - WW7STR',
+        details: 'Downlink: 146.875 MHz\nUplink: 146.275 MHz\nOffset: -0.600 MHz\nPL tone: 103.5 Hz on uplink and downlink\nMode: NBFM\nCallsign: WW7STR\nLocation: Cougar Mt',
+        url: 'https://www.repeaterbook.com/repeaters/details.php?state_id=53&ID=19905'
+      },
+      '224440': {
+        title: '224.440 MHz - WW7STR',
+        details: 'Downlink: 224.440 MHz\nUplink: 222.8400 MHz\nOffset: -1.600 MHz\nPL tone: 103.5 Hz on uplink and downlink\nMode: FM\nCallsign: WW7STR\nLocation: Cougar Mt',
+        url: 'https://www.repeaterbook.com/repeaters/details.php?state_id=53&ID=16503'
+      },
+      '442150': {
+        title: '442.150 MHz - WW7STR',
+        details: 'Downlink: 442.150 MHz\nUplink: 447.150 MHz\nPL tone: 103.5 Hz\nOffset: +5.0 MHz\nMode: FM\nCallsign: WW7STR\nLocation: Cougar Mt'
+      },
+      '444850': {
+        title: '444.850 MHz - WW7STR',
+        details: 'Downlink: 444.850 MHz\nUplink: 449.850 MHz\nPL tone: 103.5 Hz\nOffset: +5.0 MHz\nMode: FM\nCallsign: WW7STR\nLocation: Cougar Mt'
+      },
+      '440925': {
+        title: '440.925 MHz - WW7STR',
+        details: 'Downlink: 440.925 MHz\nUplink: 445.925 MHz\nOffset: +5.0 MHz\nMode: DMR\nColor Code: 1 (CC1)\nCallsign: WW7STR\nLocation: Tenino\nRemarks: PNW DMR'
+      }
+    };
+    const offlineRepeaterRow = document.querySelector('[data-repeater-info="440925"]');
+    if (offlineRepeaterRow) {
+      offlineRepeaterRow.classList.add('offline-row');
+      offlineRepeaterRow.setAttribute('aria-label', 'View 440.925 MHz WW7STR repeater details, offline');
+      const offlineBadge = document.createElement('span');
+      offlineBadge.className = 'offline-badge';
+      offlineBadge.textContent = 'OFFLINE';
+      offlineRepeaterRow.querySelector('.remarks').prepend(offlineBadge, document.createTextNode(' '));
+    }
+    document.querySelectorAll('[data-ww7ats], [data-repeater-info]').forEach(row => {
+      function openWw7ats() {
+        if (row.hidden) return;
+        const entry = ww7atsEntries[row.dataset.ww7ats] || repeaterInfoEntries[row.dataset.repeaterInfo];
+        document.getElementById('ww7atsTitle').textContent = entry.title;
+        repeaterStatus.hidden = row.dataset.repeaterInfo !== '440925';
+        ww7atsDetails.textContent = entry.details;
+        ww7atsLink.parentElement.hidden = !entry.url;
+        if (entry.url) ww7atsLink.href = entry.url;
+        ww7atsDialog.showModal();
+      }
+      row.addEventListener('click', openWw7ats);
+      row.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openWw7ats();
+        }
+      });
+    });
+    document.getElementById('closeWw7ats').addEventListener('click', () => ww7atsDialog.close());
+    ww7atsDialog.addEventListener('click', event => {
+      if (event.target === ww7atsDialog) ww7atsDialog.close();
+    });
+    search.addEventListener('input', filterRows);
+  </script>
+</body>
+</html>

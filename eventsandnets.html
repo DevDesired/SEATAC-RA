@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="images/seatacrptlogo.jpg?v=2">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111820">
+  <title>Events and Nets | SeaTac Repeater Association</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10161c;
+      --surface: #19232c;
+      --surface-2: #202d37;
+      --line: rgba(184, 202, 214, .13);
+      --text: #edf3f7;
+      --muted: #9eafbb;
+      --accent: #f3a832;
+      --accent-soft: rgba(243, 168, 50, .12);
+      --shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      background: radial-gradient(ellipse at 55% -15%, rgba(243,168,50,.10), transparent 48%), var(--bg);
+      color: var(--text); font: 15px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column;
+      width: 270px; padding: 30px 22px 20px; overflow-y: auto; background: #151e26;
+      border-right: 1px solid var(--line);
+    }
+    .brand-logo {
+      display: block; width: min(190px, 100%); aspect-ratio: 1; margin: 0 auto 24px;
+      border: 1px solid var(--line); border-radius: 50%; object-fit: cover; box-shadow: var(--shadow);
+    }
+    .directory-label {
+      margin: 0 0 12px; color: var(--accent); font-size: .72rem; font-weight: 750;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .site-nav { display: grid; gap: 8px; }
+    .site-nav a {
+      display: block; padding: 11px 13px; border: 1px solid transparent; border-radius: 9px;
+      color: #dce5eb; font-weight: 650; text-decoration: none;
+      transition: background .15s ease, border-color .15s ease, color .15s ease;
+    }
+    .site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] {
+      border-color: rgba(243,168,50,.34); background: var(--accent-soft); color: #ffd18a; outline: none;
+    }
+    .sidebar-footer { margin: auto 0 0; padding-top: 26px; color: var(--muted); font-size: .78rem; }
+    .content { width: min(1450px, calc(100% - 270px)); margin: 0 0 0 270px; padding: clamp(28px, 5vw, 64px); }
+    .eyebrow { color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .16em; text-align: center; text-transform: uppercase; }
+    h1 { margin: 6px 0 30px; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; letter-spacing: -.04em; text-align: center; }
+    h2 { margin: 0 0 18px; font-size: 1.45rem; letter-spacing: -.02em; }
+    .section { width: min(1120px, 100%); margin: 0 auto 28px; }
+    .panel {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 150px), var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .event-card { padding: clamp(22px, 4vw, 36px); }
+    .event-name { margin: 0 0 12px; color: var(--text); font-size: clamp(1.25rem, 2.8vw, 1.7rem); line-height: 1.3; }
+    .event-host { margin: 0 0 22px; color: var(--muted); }
+    .event-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0 0 22px; }
+    .detail { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: rgba(17,26,33,.72); }
+    .detail-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .detail strong { color: var(--text); }
+    .event-link { display: inline-block; padding: 10px 15px; border: 1px solid rgba(243,168,50,.42); border-radius: 9px; background: var(--accent-soft); color: #ffd18a; font-weight: 700; text-decoration: none; }
+    .event-link:hover, .event-link:focus-visible { background: rgba(243,168,50,.24); outline: none; }
+    .calendar-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .nets-panel { padding: 20px 0 0; }
+    .nets-panel h2 { padding: 0 20px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; min-width: 860px; border-collapse: collapse; }
+    thead { background: var(--surface-2); }
+    th { padding: 13px 14px; color: #c7d2da; font-size: .72rem; letter-spacing: .075em; text-align: left; text-transform: uppercase; white-space: nowrap; }
+    td { padding: 13px 14px; border-top: 1px solid var(--line); color: #dce5eb; vertical-align: top; }
+    tbody tr:hover { background: rgba(243,168,50,.045); }
+    .frequency { color: var(--accent); font-weight: 750; white-space: nowrap; }
+    a { color: #ffd18a; }
+    .notes { color: var(--muted); }
+    .nets-footer { padding: 14px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+    .repeater-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 750; text-decoration: underline; text-decoration-color: rgba(243,168,50,.45); text-underline-offset: 3px; cursor: pointer; }
+    .repeater-link:hover, .repeater-link:focus-visible { color: #ffd18a; outline: none; }
+    .repeater-dialog { width: min(520px, calc(100% - 28px)); padding: 0; border: 1px solid var(--line); border-radius: 16px; color: var(--text); background: var(--surface); box-shadow: var(--shadow); }
+    .repeater-dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(4px); }
+    .dialog-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; padding: 22px 24px 16px; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 4px 0 0; }
+    .dialog-body { padding: 20px 24px 24px; color: #cbd6dd; white-space: pre-line; }
+    .dialog-close { border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--text); padding: 7px 11px; font: inherit; cursor: pointer; }
+    .dialog-close:hover, .dialog-close:focus-visible { border-color: var(--accent); outline: none; }
+    @media (max-width: 760px) {
+      .sidebar { position: relative; width: 100%; padding: 20px 16px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .brand-logo { width: 132px; margin-bottom: 16px; }
+      .directory-label { text-align: center; }
+      .site-nav { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+      .site-nav a { text-align: center; }
+      .sidebar-footer { margin-top: 18px; padding-top: 0; text-align: center; }
+      .content { width: 100%; margin: 0; padding: 28px 12px 40px; }
+      .event-details { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="https://seatacra.com/index.html" aria-label="SeaTac Repeater Association home">
+      <img class="brand-logo" src="images/seatacrptlogo.jpg" alt="SeaTac Repeater Association logo">
+    </a>
+    <h2 class="directory-label">Directory</h2>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://seatacra.com/index.html">Home</a>
+      <a href="https://seatacra.com/repeaters.html">Repeaters</a>
+      <a href="https://seatacra.com/eventsandnets.html" aria-current="page">Events and Nets</a>
+      <a href="https://seatacra.com/photos.html">Photos</a>
+      <a href="https://seatacra.com/how-to-get-licensed.html">How To Get Licensed</a>
+      <a href="https://seatacra.com/gmrs-repeater-rules.html">GMRS Repeater Rules</a>
+      <a href="https://seatacra.com/consoreshum.html">Macht Nichts</a>
+    </nav>
+    <p class="sidebar-footer">SeaTac Repeater Association</p>
+  </aside>
+
+  <main class="content">
+    <div class="eyebrow">SeaTac Repeater Association</div>
+    <h1>Events and Nets</h1>
+
+    <section class="section" aria-labelledby="events-heading">
+      <h2 id="events-heading">Events</h2>
+      <article class="panel event-card">
+        <h3 class="event-name">45th Annual Electronics Show &amp; Swap Meet</h3>
+        <p class="event-host">Hosted by the Mike &amp; Key Amateur Radio Club (K7LED)</p>
+        <div class="event-details">
+          <div class="detail"><span class="detail-label">Date</span><strong>Saturday, March 13, 2027</strong></div>
+          <div class="detail"><span class="detail-label">Ticket Sales</span><strong>Open at 8:00 AM</strong></div>
+          <div class="detail"><span class="detail-label">Doors and Dealers</span><strong>Doors open at 9:00 AM<br>Dealers close by 3:00 PM</strong></div>
+<div class="detail"><span class="detail-label">Location</span><strong>Pavilion Exhibition Hall<br>Washington State Fairgrounds<br>Puyallup, WA</strong></div>
+        </div>
+                <a class="event-link" href="https://mikeandkey.org/flea.php" target="_blank" rel="noopener noreferrer">More information from Mike &amp; Key</a>
+        <div class="calendar-actions">
+          <a class="event-link" href="downloads/mike-key-electronics-show-2027.ics" download>Add to Calendar (.ics)</a>
+          <a class="event-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=45th%20Annual%20Electronics%20Show%20%26%20Swap%20Meet&amp;dates=20270313T090000%2F20270313T150000&amp;ctz=America%2FLos_Angeles&amp;details=Hosted%20by%20the%20Mike%20%26%20Key%20Amateur%20Radio%20Club%20(K7LED).%20Ticket%20sales%20open%20at%208%3A00%20AM.%20Doors%20open%20at%209%3A00%20AM.%20Dealers%20close%20by%203%3A00%20PM.%20https%3A%2F%2Fmikeandkey.org%2Fflea.php&amp;location=Pavilion%20Exhibition%20Hall%2C%20Washington%20State%20Fairgrounds%2C%209th%20Ave%20SW%20%26%20S%20Meridian%20St%2C%20Puyallup%2C%20WA%2098372" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" aria-labelledby="ham-nets-heading">
+      <h2 id="ham-nets-heading">HAM Repeaters</h2>
+      <div class="panel nets-panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Repeater</th><th>Net</th><th>QRZ</th><th>Website</th><th>Day</th><th>Start</th><th>Stop</th><th>Remarks</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="frequency"><button class="repeater-link" type="button" data-repeater="147080" aria-label="View 147.080 MHz repeater details">147.080</button></td><td>Western Washington Amateur Television Society</td><td><a href="https://qrz.com/db/ww7ats">WW7ATS</a></td><td><a href="https://www.qsl.net/ww7ats/">WWATS</a></td><td>Wed, Sat</td><td>20:00</td><td>21:00</td><td>ATV Net</td></tr>
+              <tr><td class="frequency"><button class="repeater-link" type="button" data-repeater="147080" aria-label="View 147.080 MHz repeater details">147.080</button></td><td>ARES/RACES of King County</td><td class="notes">---</td><td><a href="https://www.aresofkingcounty.org">ARES King County</a></td><td>Sun</td><td>20:00</td><td>Unk</td><td>Contact: <a href="https://www.qrz.com/db/n7uk">N7UK</a></td></tr>
+              <tr><td class="frequency"><button class="repeater-link" type="button" data-repeater="147080" aria-label="View 147.080 MHz repeater details">147.080</button></td><td>Puget Sound Digital Hams</td><td class="notes">---</td><td class="notes">---</td><td>Mon</td><td>20:00</td><td>Unk</td><td>Host: Curt <a href="https://www.qrz.com/db/wr5j">WR5J</a></td></tr>
+              <tr><td class="frequency"><button class="repeater-link" type="button" data-repeater="441550" aria-label="View 441.550 MHz repeater details">441.550</button></td><td>Red Cross, King County</td><td><a href="https://www.qrz.com/db/ww7rc">WW7RC</a></td><td class="notes">---</td><td>Tues</td><td>20:00</td><td>Unk</td><td>ARC Net</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="nets-footer">HAM nets listed by repeater frequency.</div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="gmrs-nets-heading">
+      <h2 id="gmrs-nets-heading">GMRS</h2>
+      <div class="panel nets-panel">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Repeater</th><th>Net</th><th>QRZ</th><th>Website</th><th>Day</th><th>Start</th><th>Stop</th><th>Remarks</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="frequency"><button class="repeater-link" type="button" data-repeater="462625" aria-label="View 462.625 MHz repeater details">462.625</button></td><td>GMRS Repeater switched OFF</td><td class="notes">---</td><td class="notes">---</td><td>Every Monday</td><td>20:00</td><td>21:00</td><td>Repeater switches off every Monday. Net on co-channel repeater (Magnolia)</td></tr>
+              <tr><td class="frequency"><button class="repeater-link" type="button" data-repeater="462625" aria-label="View 462.625 MHz repeater details">462.625</button></td><td>HAM Study Net</td><td><a href="https://www.qrz.com/db/KJ7SKV">KJ7SKV</a><br><a href="https://www.qrz.com/db/KM7DKX">KM7DKX</a></td><td class="notes">---</td><td>Fri</td><td>20:00</td><td>21:00</td><td>Amateur license study net for GMRS operators. <strong>NET Status: On Hold</strong></td></tr>
+              <tr><td class="frequency"><button class="repeater-link" type="button" data-repeater="462625" aria-label="View 462.625 MHz repeater details">462.625</button></td><td>Tech/Social Net</td><td class="notes">---</td><td class="notes">---</td><td>Thu</td><td>19:00</td><td>20:30</td><td>With Buddy and Emmit</td></tr>
+              <tr><td class="frequency"><button class="repeater-link" type="button" data-repeater="462625" aria-label="View 462.625 MHz repeater details">462.625</button></td><td>Check In Net</td><td class="notes">---</td><td class="notes">---</td><td>Every day</td><td>19:00</td><td>20:00</td><td><strong>Unofficial net.</strong> No net controller. An informal way to check in with everyone.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="nets-footer">GMRS nets and repeater information.</div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="share-event-heading">
+      <h2 id="share-event-heading">Share a Radio Related Event</h2>
+      <div class="panel event-card">
+        <p>Have a radio related event you want to share? Please email us!</p>
+        <a class="event-link" href="mailto:kj7skv@seatacra.com?cc=km7dkx@seatacra.com&amp;subject=Radio%20Related%20Event">Email us</a>
+      </div>
+    </section>
+  </main>
+  <dialog class="repeater-dialog" id="repeaterDialog" aria-labelledby="repeaterDialogTitle">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">Repeater details</div>
+        <h2 id="repeaterDialogTitle">Repeater</h2>
+      </div>
+      <button class="dialog-close" type="button" id="closeRepeaterDialog" aria-label="Close repeater details">Close</button>
+    </div>
+        <div class="dialog-body">
+      <div id="repeaterDialogText" style="white-space: pre-line;"></div>
+      <p id="repeaterBookLinkRow" hidden><a id="repeaterBookLink" href="" target="_blank" rel="noopener noreferrer">View this repeater on RepeaterBook</a></p>
+    </div>
+  </dialog>
+  <script>
+    const repeaterInfo = {
+      '147080': {
+        title: '147.080 MHz | WW7ATS',
+        body: 'Downlink: 147.080 MHz\nUplink: 147.680 MHz\nMode: FM\nPL tone: 103.5\nSplit: +0.6 MHz\nLocation: Cougar Mountain\nEchoLink: WW7ATS-R\nRemarks: WW7ATS-R',
+        url: 'https://www.repeaterbook.com/repeaters/details.php?state_id=53&ID=417'
+      },
+      '441550': {
+        title: '441.550 MHz | WW7ATS',
+        body: 'Downlink: 441.550 MHz\nUplink: 446.550 MHz\nMode: FM\nPL tone: 103.5\nSplit: +5.0 MHz\nLocation: Cougar Mountain\nEchoLink: WW7ATS-L\nRemarks: WW7ATS-L',
+        url: 'https://www.repeaterbook.com/repeaters/details.php?state_id=53&ID=601'
+      },
+      '462625': {
+        title: '462.625 MHz | WQOG473',
+        body: 'Downlink: 462.625 MHz\nUplink: 467.625 MHz\nMode: FM GMRS\nPL tone: 141.3\nSplit: +5.0 MHz\nLocation: Cougar Mountain\nRemarks: GMRS',
+        url: 'https://www.repeaterbook.com/gmrs/details.php?state_id=53&ID=2517'
+      }
+    };
+    const repeaterDialog = document.getElementById('repeaterDialog');
+    const repeaterDialogTitle = document.getElementById('repeaterDialogTitle');
+    const repeaterDialogText = document.getElementById('repeaterDialogText');
+    const repeaterBookLinkRow = document.getElementById('repeaterBookLinkRow');
+    const repeaterBookLink = document.getElementById('repeaterBookLink');
+    document.querySelectorAll('[data-repeater]').forEach(button => {
+      button.addEventListener('click', () => {
+        const info = repeaterInfo[button.dataset.repeater];
+        repeaterDialogTitle.textContent = info.title;
+        repeaterDialogText.textContent = info.body;
+        repeaterBookLink.href = info.url;
+        repeaterBookLinkRow.hidden = !info.url;
+        repeaterDialog.showModal();
+      });
+    });
+    document.getElementById('closeRepeaterDialog').addEventListener('click', () => repeaterDialog.close());
+    repeaterDialog.addEventListener('click', event => {
+      if (event.target === repeaterDialog) repeaterDialog.close();
+    });
+  </script>
+</body>
+</html>
