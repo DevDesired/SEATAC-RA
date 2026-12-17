@@ -1,2 +1,2 @@
-# SEATAC-RA
-SeaTac RA Transfering
+# SEATAC Repeater Association 
+SeaTac RA Website with New Domain
