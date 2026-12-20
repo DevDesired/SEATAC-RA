@@ -229,7 +229,24 @@
       height: 8px;
       border-radius: 50%;
       background: var(--accent);
+      box-shadow: 0 0 8px rgba(243,168,50,.75);
       content: "";
+      animation: sdr-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes sdr-pulse {
+      0%, 100% {
+        opacity: .25;
+        transform: scale(.85);
+        box-shadow: 0 0 2px rgba(243,168,50,.2);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+        box-shadow: 0 0 12px rgba(243,168,50,.95);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .status-badge::before { animation: none; }
     }
     .sdr-note {
       margin: 14px 0 0 !important;
